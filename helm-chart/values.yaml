@@ -1,0 +1,26 @@
+replicaCountFrontend: 2
+replicaCountBackend: 2
+
+frontend:
+  image:
+    repository: yourrepo/e-store-frontend
+    tag: latest
+  service:
+    port: 80
+
+backend:
+  image:
+    repository: yourrepo/e-store-backend
+    tag: latest
+  service:
+    port: 3000
+
+ingress:
+  enabled: false
+  host: chart-example.local
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50

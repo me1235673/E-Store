@@ -1,0 +1,16 @@
+---
+- name: Deploy E-Store Fullstack to Kubernetes
+  hosts: localhost
+  connection: local
+  vars:
+    kubeconfig: ~/.kube/config
+  tasks:
+    - name: Ensure kubectl is available
+      command: kubectl version --client
+      register: kubectl_check
+      failed_when: kubectl_check.rc != 0
+
+    - name: Apply Kubernetes manifests
+      command: kubectl apply -f k8s-manifests/
+      args:
+        chdir: "{{ playbook_dir }}"
